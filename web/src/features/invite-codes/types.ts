@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { z } from 'zod'
 
 // ============================================================================
-// Invite Code Schema & Types
+// InviteCode Schema & Types
 // ============================================================================
 
 export const inviteCodeSchema = z.object({
@@ -30,7 +30,7 @@ export const inviteCodeSchema = z.object({
   status: z.number(), // 1: enabled, 2: disabled, 3: exhausted
   max_use_count: z.number(),
   used_count: z.number(),
-  expired_time: z.number(),
+  expired_time: z.number(), // 0 for never expires
   created_time: z.number(),
 })
 
@@ -54,8 +54,12 @@ export interface GetInviteCodesParams {
 export interface GetInviteCodesResponse {
   success: boolean
   message?: string
-  data?: InviteCode[]
-  total?: number
+  data?: {
+    items: InviteCode[]
+    total: number
+    page: number
+    page_size: number
+  }
 }
 
 export interface SearchInviteCodesParams {
@@ -66,14 +70,14 @@ export interface SearchInviteCodesParams {
 }
 
 export interface InviteCodeFormData {
-  count: number
+  count?: number
   quota: number
   max_use_count?: number
-  expired_time?: number
+  expired_time: number
 }
 
 // ============================================================================
 // Dialog Types
 // ============================================================================
 
-export type InviteCodesDialogType = 'create' | 'delete'
+export type InviteCodesDialogType = 'create' | 'update' | 'delete' | 'view'
