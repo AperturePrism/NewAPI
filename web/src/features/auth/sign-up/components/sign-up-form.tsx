@@ -96,6 +96,7 @@ export function SignUpForm({
       email: '',
       password: '',
       confirmPassword: '',
+      inviteCode: '',
     },
   })
   const passwordValue = useWatch({ control: form.control, name: 'password' })
@@ -121,6 +122,13 @@ export function SignUpForm({
     status?.data?.oauth_register_enabled ??
     true
   const hasWeChatLogin = Boolean(status?.wechat_login)
+  const inviteCodeRequired = Boolean(
+    status?.invite_code_register_enabled ??
+      status?.data?.invite_code_register_enabled
+  )
+  const inviteCodeOptional =
+    Boolean(status?.invite_code_enabled ?? status?.data?.invite_code_enabled) &&
+    !inviteCodeRequired
 
   const wechatQrCodeUrl = useMemo(() => {
     return (
@@ -188,6 +196,7 @@ export function SignUpForm({
         email: data.email || undefined,
         verification_code: verificationCode || undefined,
         aff_code: getAffiliateCode(),
+        invite_code: data.inviteCode || undefined,
         turnstile: turnstileToken,
       })
 
@@ -384,6 +393,30 @@ export function SignUpForm({
               </Button>
             </div>
           </>
+        )}
+
+        {(inviteCodeRequired || inviteCodeOptional) && (
+          <FormField
+            control={form.control}
+            name='inviteCode'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  {inviteCodeRequired
+                    ? t('Invitation code')
+                    : t('Invitation code (optional)')}
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('Enter invitation code')}
+                    maxLength={32}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         )}
 
         {/* Turnstile */}

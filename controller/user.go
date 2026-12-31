@@ -258,6 +258,20 @@ func Register(c *gin.Context) {
 		common.ApiErrorT(c, "Invalid input {{error}}", map[string]any{"error": err.Error()})
 		return
 	}
+	var inviteCodeQuota int
+	if common.InviteCodeRegisterEnabled {
+		if user.InviteCode == "" {
+			common.ApiErrorT(c, "Invitation code is required")
+			return
+		}
+		quota, redeemErr := model.RedeemInviteCode(user.InviteCode)
+		if redeemErr != nil {
+			common.ApiErrorT(c, "Invalid invitation code")
+			return
+		}
+		inviteCodeQuota = quota
+	}
+
 	verifiedEmail := ""
 	if requireEmail {
 		if user.Email == "" || user.VerificationCode == "" {
@@ -301,6 +315,7 @@ func Register(c *gin.Context) {
 		Email:       verifiedEmail,
 		DisplayName: user.Username,
 		InviterId:   inviterId,
+		Quota:       inviteCodeQuota,
 		Role:        common.RoleCommonUser, // 明确设置角色为普通用户
 	}
 	if err := cleanUser.Insert(inviterId); err != nil {
