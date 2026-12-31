@@ -367,6 +367,16 @@ func GetAndValidateTextRequest(c *gin.Context, relayMode int) (*dto.GeneralOpenA
 	if textRequest.Model == "" {
 		return nil, errors.New("model is required")
 	}
+	for i := range textRequest.Tools {
+		if textRequest.Tools[i].Type != "" {
+			continue
+		}
+		if textRequest.Tools[i].Custom != nil {
+			textRequest.Tools[i].Type = dto.CustomType
+		} else {
+			textRequest.Tools[i].Type = dto.FunctionType
+		}
+	}
 	if textRequest.WebSearchOptions != nil {
 		if textRequest.WebSearchOptions.SearchContextSize != "" {
 			validSizes := map[string]bool{
