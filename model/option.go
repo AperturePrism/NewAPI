@@ -195,6 +195,9 @@ func InitOptionMap() {
 	if err := LoadOptionsFromDatabase(); err != nil {
 		common.SysError(common.LogText("failed to load options from database: %s", err.Error()))
 	}
+	// Ensure invite code options exist in DB after loading persisted settings.
+	_ = UpdateOption("InviteCodeEnabled", strconv.FormatBool(common.InviteCodeEnabled))
+	_ = UpdateOption("InviteCodeRegisterEnabled", strconv.FormatBool(common.InviteCodeRegisterEnabled))
 }
 
 // LoadOptionsFromDatabase applies every stored option. A failed read keeps
@@ -437,12 +440,12 @@ func updateOptionMap(key string, value string) (err error) {
 			common.TelegramOAuthEnabled = boolValue
 		case "TurnstileCheckEnabled":
 			common.TurnstileCheckEnabled = boolValue
-case "RegisterEnabled":
-				common.RegisterEnabled = boolValue
-			case "InviteCodeEnabled":
-				common.InviteCodeEnabled = boolValue
-			case "InviteCodeRegisterEnabled":
-				common.InviteCodeRegisterEnabled = boolValue
+		case "RegisterEnabled":
+			common.RegisterEnabled = boolValue
+		case "InviteCodeEnabled":
+			common.InviteCodeEnabled = boolValue
+		case "InviteCodeRegisterEnabled":
+			common.InviteCodeRegisterEnabled = boolValue
 		case "EmailDomainRestrictionEnabled":
 			common.EmailDomainRestrictionEnabled = boolValue
 		case "EmailAliasRestrictionEnabled":
