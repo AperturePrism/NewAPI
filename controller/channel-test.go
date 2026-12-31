@@ -40,12 +40,14 @@ import (
 )
 
 type testResult struct {
-	model          string
-	upstreamStatus int
-	context        *gin.Context
-	localErr       error
-	newAPIError    *types.NewAPIError
-	unsupported    bool
+	model             string
+	upstreamStatus    int
+	context           *gin.Context
+	localErr          error
+	newAPIError       *types.NewAPIError
+	unsupported       bool
+	endpoint          string
+	upstreamModelName string
 }
 
 func normalizeChannelTestEndpoint(channel *model.Channel, endpointType string) string {
@@ -652,9 +654,11 @@ func runChannelTest(ctx context.Context, channel *model.Channel, testUserID int,
 	})
 	common.SysLog(common.LogText("testing channel #%d, response: \n%s", channel.Id, string(respBody)))
 	return testResult{
-		context:     c,
-		localErr:    nil,
-		newAPIError: nil,
+		context:           c,
+		localErr:          nil,
+		newAPIError:       nil,
+		endpoint:          requestPath,
+		upstreamModelName: info.UpstreamModelName,
 	}
 }
 

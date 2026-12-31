@@ -20,7 +20,7 @@ import React, { useState } from 'react'
 
 import useDialogState from '@/hooks/use-dialog'
 
-import { type InviteCode, type InviteCodesDialogType } from '../types'
+import type { InviteCode, InviteCodesDialogType } from '../types'
 
 type InviteCodesContextType = {
   open: InviteCodesDialogType | null

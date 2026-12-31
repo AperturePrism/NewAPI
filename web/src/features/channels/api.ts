@@ -40,6 +40,7 @@ import type {
   ChannelBalanceResponse,
   ChannelOpsResponse,
   ChannelTestResponse,
+  ChannelsMatrixResponse,
   CopyChannelParams,
   CopyChannelResponse,
   FetchModelsResponse,
@@ -235,6 +236,11 @@ export async function getChannelOps(
       params: autoBan === undefined ? undefined : { auto_ban: autoBan },
     })
   )
+  return res.data
+}
+
+export async function getChannelsModelsMatrix(): Promise<ChannelsMatrixResponse> {
+  const res = await api.get('/api/channel/models-matrix', channelActionConfig())
   return res.data
 }
 

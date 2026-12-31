@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { type ColumnDef } from '@tanstack/react-table'
+import type { ColumnDef } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
 
 import { StatusBadge } from '@/components/status-badge'
@@ -31,7 +31,7 @@ import { formatQuota, formatTimestampToDate } from '@/lib/format'
 
 import { REDEMPTION_FILTER_EXPIRED, REDEMPTION_STATUSES } from '../constants'
 import { isInviteCodeExpired, isTimestampExpired } from '../lib'
-import { type InviteCode } from '../types'
+import type { InviteCode } from '../types'
 import { DataTableRowActions } from './data-table-row-actions'
 
 export function useInviteCodesColumns(): ColumnDef<InviteCode>[] {

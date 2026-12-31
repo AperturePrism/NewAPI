@@ -75,7 +75,7 @@ export function InviteCodesMutateDrawer({
       } else {
         toast.error(t('Failed to create invite code'))
       }
-    } catch (err) {
+    } catch {
       toast.error(t('Failed to create invite code'))
     } finally {
       setIsSubmitting(false)

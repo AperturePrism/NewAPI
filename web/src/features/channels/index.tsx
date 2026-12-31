@@ -18,11 +18,13 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
+import { useState } from 'react'
 import { Settings2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { SectionPageLayout } from '@/components/layout'
 import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Tooltip,
   TooltipContent,
@@ -34,12 +36,14 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { getChannelOps } from './api'
 import { ChannelsDialogs } from './components/channels-dialogs'
+import { ChannelsMatrix } from './components/channels-matrix'
 import { ChannelsPrimaryButtons } from './components/channels-primary-buttons'
 import { ChannelsProvider } from './components/channels-provider'
 import { ChannelsTable } from './components/channels-table'
 
 export function Channels() {
   const { t } = useTranslation()
+  const [tabView, setTabView] = useState<'list' | 'matrix'>('list')
   const isRoot = useAuthStore(
     (state) => state.auth.user?.role === ROLE.SUPER_ADMIN
   )
@@ -98,7 +102,22 @@ export function Channels() {
           <ChannelsPrimaryButtons />
         </SectionPageLayout.Actions>
         <SectionPageLayout.Content>
-          <ChannelsTable />
+          <Tabs
+            value={tabView}
+            onValueChange={(value) => setTabView(value as 'list' | 'matrix')}
+            className='flex h-full min-h-0 flex-col gap-4'
+          >
+            <TabsList className='w-fit'>
+              <TabsTrigger value='list'>{t('List')}</TabsTrigger>
+              <TabsTrigger value='matrix'>{t('Matrix')}</TabsTrigger>
+            </TabsList>
+            <TabsContent value='list' className='min-h-0 flex-1'>
+              <ChannelsTable />
+            </TabsContent>
+            <TabsContent value='matrix' className='min-h-0 flex-1'>
+              <ChannelsMatrix />
+            </TabsContent>
+          </Tabs>
         </SectionPageLayout.Content>
       </SectionPageLayout>
 
